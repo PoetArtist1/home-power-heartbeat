@@ -1,0 +1,27 @@
+[Unit]
+Description=Home Power Heartbeat Server (Monitoreo de cortes de luz con alertas a Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/home-power-heartbeat/heartbeat-server
+EnvironmentFile=/opt/home-power-heartbeat/heartbeat-server/.env
+ExecStart=/usr/bin/node /opt/home-power-heartbeat/heartbeat-server/dist/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=heartbeat-server
+
+# Endurecimiento básico de seguridad
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/home-power-heartbeat/heartbeat-server/data
+
+[Install]
+WantedBy=multi-user.target
+
